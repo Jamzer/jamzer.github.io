@@ -1,22 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07101e">
-<title>Jet Game 2.0 — Jamzer</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#030812;color:#fff;font-family:Arial,sans-serif}body{display:flex;justify-content:center;padding:18px 10px 30px}.page{width:min(100%,900px)}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}h1{margin:0;font:bold 24px monospace;letter-spacing:2px}nav a{color:#9ef0c2;text-decoration:none;margin-left:12px;font-size:13px}.game-shell{width:100%;background:#000;border:2px solid #24344d;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5)}#gameCanvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none;cursor:crosshair;background:#07101e}.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}.stats{display:flex;gap:16px;align-items:center;font-size:14px}.stats strong{color:#ffd166}.hp{width:110px;height:8px;background:#222;border-radius:20px;overflow:hidden;display:inline-block;vertical-align:middle}#health{display:block;width:100%;height:100%;background:#56e39f;transition:width .15s}button{border:0;border-radius:8px;padding:10px 16px;font-weight:bold;cursor:pointer;background:#56e39f;color:#06130b;margin-left:5px}.help{margin-top:12px;padding:12px 14px;border:1px solid #1d2b42;border-radius:9px;color:#b8c7db;background:#08111f;line-height:1.5;font-size:13px}.help b{color:#fff}footer{margin-top:14px;color:#71829b;font-size:12px;text-align:center}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b18">
+  <title>Jet Game — Arcade Squadron</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:18px; background:radial-gradient(circle at 50% 0%,#152957 0,#090e20 42%,#03050b 100%); color:#e9f5ff; }
+    .cabinet { width:min(100%, 940px); padding:18px; border:1px solid #38628c; border-radius:20px; background:linear-gradient(145deg,#101b35dd,#060a15ee); box-shadow:0 22px 80px #000b, inset 0 0 35px #2466a426; }
+    .top { display:flex; gap:16px; justify-content:space-between; align-items:center; flex-wrap:wrap; margin:0 4px 14px; }
+    h1 { margin:0; font-size:clamp(1.35rem,4vw,2.1rem); letter-spacing:.12em; text-transform:uppercase; color:#7fe9ff; text-shadow:0 0 18px #22b8e5; }
+    .hud { display:flex; flex-wrap:wrap; gap:7px; font-weight:800; font-size:.83rem; letter-spacing:.06em; }
+    .hud span { padding:7px 10px; border:1px solid #315b81; border-radius:999px; background:#071426; color:#bfeeff; }
+    .screen { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:12px; border:1px solid #4e89ad; background:#01040a; box-shadow:0 0 0 5px #020713,0 0 45px #1779a870; }
+    canvas { width:100%; height:100%; display:block; touch-action:none; }
+    .controls { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:15px 4px 1px; }
+    button { appearance:none; padding:10px 17px; border:1px solid #56cbed; border-radius:9px; background:linear-gradient(#137ca5,#0a3b63); color:white; font:800 .9rem inherit; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; box-shadow:inset 0 1px #a2f3ff8a,0 0 16px #22b8e535; }
+    button:hover,button:focus-visible { background:linear-gradient(#19a1cf,#0e5389); outline:2px solid #e4fbff; outline-offset:2px; }
+    .help { margin:0; color:#aabed3; font-size:.86rem; line-height:1.4; }
+    kbd { padding:1px 5px; border:1px solid #687e99; border-radius:4px; color:#fff; background:#17253a; font:inherit; }
+    @media (max-width:560px) { body{padding:6px}.cabinet{padding:10px;border-radius:12px}.top{margin-bottom:9px}.hud{font-size:.7rem}.hud span{padding:5px 7px}.controls{margin-top:10px} }
+  </style>
 </head>
 <body>
-<main class="page">
-<header><h1>✈ JET GAME 2.0</h1><nav><a href="index.html">Game</a><a href="game.js">Source</a></nav></header>
-<section class="game-shell"><canvas id="gameCanvas" width="800" height="450" aria-label="Jet Game"></canvas></section>
-<div class="controls"><div class="stats"><span>Score: <strong id="score">0</strong></span><span>Wave: <strong id="wave">1</strong></span><span>Lives: <strong id="lives">♥♥♥</strong></span><span>HP: <span class="hp"><span id="health"></span></span></span></div><div><button id="startButton">Start / Restart</button><button id="pauseButton">Pause</button></div></div>
-<div class="help"><b>Desktop:</b> WASD / Arrow keys to fly · Space or Enter to fire · P to pause.<br><b>Mobile:</b> touch the left side of the game to move and the right side to fire.<br>Destroy enemies, collect <b>+</b> health, <b>R</b> rapid-fire and <b>S</b> spread-shot power-ups. Every fifth wave brings a boss.</div>
-<footer>Jamzer Project · Jet Game 2.0</footer>
-<script src="game.js"></script>
-</main>
+  <main class="cabinet">
+    <div class="top">
+      <h1>Jet Game</h1>
+      <div class="hud" aria-live="polite">
+        <span id="score">Score 0</span><span id="wave">Wave 1</span><span id="lives">Lives 3</span><span id="hp">HP 100</span><span id="high">High 0</span>
+      </div>
+    </div>
+    <div class="screen"><canvas id="game" width="800" height="450" aria-label="Jet Game. Use WASD or arrow keys to fly and Space to fire."></canvas></div>
+    <div class="controls">
+      <div><button id="start" type="button">Start Game</button> <button id="pause" type="button" disabled>Pause</button></div>
+      <p class="help">Desktop: <kbd>WASD</kbd>/<kbd>Arrows</kbd> fly · <kbd>Space</kbd>/<kbd>Enter</kbd> fire · <kbd>P</kbd> pause. Mobile: touch the left half to steer and hold the right half to fire.</p>
+    </div>
+  </main>
+  <script src="game.js" defer></script>
 </body>
 </html>
