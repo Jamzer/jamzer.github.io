@@ -1,28 +1,22 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
 <head>
-	<!-- Global site tag (gtag.js) - Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=UA-165964900-1"></script>	<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'UA-165964900-1');</script>
-	
-	<meta charset="utf-8">
-	<title>Jamzer Project</title>
-	<link rel="stylesheet" href="homepage.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07101e">
+<title>Jet Game 2.0 — Jamzer</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#030812;color:#fff;font-family:Arial,sans-serif}body{display:flex;justify-content:center;padding:18px 10px 30px}.page{width:min(100%,900px)}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}h1{margin:0;font:bold 24px monospace;letter-spacing:2px}nav a{color:#9ef0c2;text-decoration:none;margin-left:12px;font-size:13px}.game-shell{width:100%;background:#000;border:2px solid #24344d;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5)}#gameCanvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none;cursor:crosshair;background:#07101e}.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}.stats{display:flex;gap:16px;align-items:center;font-size:14px}.stats strong{color:#ffd166}.hp{width:110px;height:8px;background:#222;border-radius:20px;overflow:hidden;display:inline-block;vertical-align:middle}#health{display:block;width:100%;height:100%;background:#56e39f;transition:width .15s}button{border:0;border-radius:8px;padding:10px 16px;font-weight:bold;cursor:pointer;background:#56e39f;color:#06130b;margin-left:5px}.help{margin-top:12px;padding:12px 14px;border:1px solid #1d2b42;border-radius:9px;color:#b8c7db;background:#08111f;line-height:1.5;font-size:13px}.help b{color:#fff}footer{margin-top:14px;color:#71829b;font-size:12px;text-align:center}
+</style>
 </head>
 <body>
-	<header>Project Jamzer</header>
-	<div class="navbar">
-		<ul>
-			<li><a href="jetgame.html">Jet Game</a></li>
-			<li><a href="index.html">Homepage</a></li>
-			<li><a href="game.js">Original JetGame</a></li>
-			<li><a href="another-page.html">Another Page</a></li> <!-- Link to another page -->
-		</ul>
-	</div>
-
-	<div class="main-content">
-			<h1>Welcome to My Homepage</h1>
-			<p>This is the main content area where you can describe the contents of your homepage.</p>
-		</div>
-	<footer> This is super new JS game above this</footer>
-		
+<main class="page">
+<header><h1>✈ JET GAME 2.0</h1><nav><a href="index.html">Game</a><a href="game.js">Source</a></nav></header>
+<section class="game-shell"><canvas id="gameCanvas" width="800" height="450" aria-label="Jet Game"></canvas></section>
+<div class="controls"><div class="stats"><span>Score: <strong id="score">0</strong></span><span>Wave: <strong id="wave">1</strong></span><span>Lives: <strong id="lives">♥♥♥</strong></span><span>HP: <span class="hp"><span id="health"></span></span></span></div><div><button id="startButton">Start / Restart</button><button id="pauseButton">Pause</button></div></div>
+<div class="help"><b>Desktop:</b> WASD / Arrow keys to fly · Space or Enter to fire · P to pause.<br><b>Mobile:</b> touch the left side of the game to move and the right side to fire.<br>Destroy enemies, collect <b>+</b> health, <b>R</b> rapid-fire and <b>S</b> spread-shot power-ups. Every fifth wave brings a boss.</div>
+<footer>Jamzer Project · Jet Game 2.0</footer>
+<script src="game.js"></script>
+</main>
 </body>
 </html>
