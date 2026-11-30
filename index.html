@@ -29,13 +29,13 @@
     <div class="top">
       <h1>Jet Game</h1>
       <div class="hud" aria-live="polite">
-        <span id="score">Score 0</span><span id="wave">Wave 1</span><span id="lives">Lives 3</span><span id="hp">HP 100</span><span id="high">High 0</span>
+        <span id="score">Score 0</span><span id="wave">Wave 1</span><span id="lives">Lives 3</span><span id="hp">HP 100</span><span id="money">Credits 0</span><span id="high">High 0</span>
       </div>
     </div>
     <div class="screen"><canvas id="game" width="800" height="450" aria-label="Jet Game. Use WASD or arrow keys to fly and Space to fire."></canvas></div>
     <div class="controls">
       <div><button id="start" type="button">Start Game</button> <button id="pause" type="button" disabled>Pause</button></div>
-      <p class="help">Desktop: <kbd>WASD</kbd>/<kbd>Arrows</kbd> fly · <kbd>Space</kbd>/<kbd>Enter</kbd> fire · <kbd>P</kbd> pause. Mobile: touch the left half to steer and hold the right half to fire.</p>
+      <p class="help">Move with <kbd>WASD</kbd>/<kbd>Arrows</kbd>, fire with <kbd>Space</kbd>/<kbd>Enter</kbd>. Start on foot, board a jet, collect credits, then choose a hangar upgrade with <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd>. Mobile: left side moves; right side fires.</p>
     </div>
   </main>
   <script src="game.js" defer></script>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="512" viewBox="0 0 1024 512">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1"><stop stop-color="#081b42"/><stop offset="1" stop-color="#02040d"/></linearGradient>
+    <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ea7551"/><stop offset=".65" stop-color="#24295d"/><stop offset="1" stop-color="#0a1025"/></linearGradient>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#7bd7ed"/><stop offset="1" stop-color="#162851"/></linearGradient>
+    <linearGradient id="hangar" x2="0" y2="1"><stop stop-color="#19273d"/><stop offset="1" stop-color="#050911"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="jet"><path fill="#238bc4" stroke="#9df5ff" stroke-width="3" d="M10 64 56 38 120 54 112 64 120 74 56 90Z"/><path fill="#e4fbff" d="m57 52 35 12-35 12z"/><path fill="#ffbf4e" filter="url(#glow)" d="M12 58 0 64l12 6z"/></g>
+    <g id="person"><circle cx="64" cy="35" r="13" fill="#f2bf9b"/><path fill="#50d3e6" d="M47 58q17-13 34 0l6 41H72l-4-22-4 22H40z"/><path stroke="#a7ddf6" stroke-width="8" d="M45 101 38 120m37-19 8 19"/></g>
+    <g id="enemy"><path fill="#ed4e6c" stroke="#ffc5d0" stroke-width="3" d="m16 64 35-25 60 25-60 25z"/><circle cx="60" cy="64" r="9" fill="#ffdc75"/></g>
+    <g id="tank"><rect x="21" y="49" width="84" height="41" rx="7" fill="#795cc7" stroke="#d6b6ff" stroke-width="3"/><path stroke="#d6b6ff" stroke-width="8" d="M61 49V27h48"/><circle cx="43" cy="94" r="10" fill="#27304d"/><circle cx="86" cy="94" r="10" fill="#27304d"/></g>
+    <g id="explosion"><g fill="#ffce4b" filter="url(#glow)"><path d="m64 6 10 40 33-25-16 39 35 10-39 8 16 36-37-23-19 35 2-42-42 2 32-28-24-31 40 14z"/></g><circle cx="64" cy="64" r="20" fill="#fff1a3"/></g>
+    <g id="coin"><circle cx="64" cy="64" r="30" fill="#f5b841" stroke="#fff0a1" stroke-width="5"/><text x="64" y="76" text-anchor="middle" font-family="sans-serif" font-size="42" font-weight="bold" fill="#724519">$</text></g>
+    <g id="health"><rect x="26" y="26" width="76" height="76" rx="14" fill="#51d586" stroke="#c2ffe2" stroke-width="4"/><path stroke="white" stroke-width="13" d="M64 40v48m-24-24h48"/></g>
+    <g id="rapid"><circle cx="64" cy="64" r="38" fill="#ffc94e" stroke="#fff3b0" stroke-width="4"/><path fill="#713b11" d="m74 20-35 47h23l-5 41 34-51H68z"/></g>
+  </defs>
+  <!-- level backdrops: night, desert dawn, ice, hangar -->
+  <g transform="translate(0 0)"><rect width="128" height="128" fill="url(#night)"/><circle cx="94" cy="24" r="12" fill="#d4edff"/><g fill="#a3dbff"><circle cx="22" cy="29" r="1"/><circle cx="53" cy="18" r="1"/><circle cx="78" cy="45" r="1"/></g><path d="M0 104 35 71l24 33 25-48 44 48v24H0z" fill="#101b3b"/></g>
+  <g transform="translate(128 0)"><rect width="128" height="128" fill="url(#dawn)"/><circle cx="96" cy="38" r="18" fill="#ffd56b"/><path d="M0 104 29 85l26 16 24-37 49 40v24H0z" fill="#352847"/></g>
+  <g transform="translate(256 0)"><rect width="128" height="128" fill="url(#ice)"/><path d="m0 102 27-45 30 48 31-62 40 59v26H0z" fill="#d8f9ff"/><path d="M0 111h128v17H0z" fill="#b2ddf2"/></g>
+  <g transform="translate(384 0)"><rect width="128" height="128" fill="url(#hangar)"/><path d="M8 128V31l20-22h72l20 22v97" fill="none" stroke="#496078" stroke-width="8"/><path d="M16 105h96" stroke="#32c7df" stroke-width="4"/><path d="M0 117h128" stroke="#5d718a" stroke-width="11"/></g>
+  <!-- people / jets / enemies / explosions -->
+  <g transform="translate(0 128)"><use href="#person"/></g><g transform="translate(128 128)"><use href="#person"/><path stroke="#fff" stroke-width="4" d="m90 75 27-14"/></g><g transform="translate(256 128)"><use href="#jet"/></g><g transform="translate(384 128)"><use href="#jet" transform="rotate(-8 64 64)"/></g>
+  <g transform="translate(512 128)"><use href="#enemy"/></g><g transform="translate(640 128)"><use href="#tank"/></g><g transform="translate(768 128)"><use href="#enemy" transform="scale(.75) translate(21 21)"/></g><g transform="translate(896 128)"><use href="#tank" transform="scale(.75) translate(21 21)"/></g>
+  <g transform="translate(0 256)"><use href="#explosion" transform="scale(.55) translate(52 52)"/></g><g transform="translate(128 256)"><use href="#explosion" transform="scale(.75) translate(21 21)"/></g><g transform="translate(256 256)"><use href="#explosion"/></g><g transform="translate(384 256)"><use href="#explosion" transform="scale(1.2) translate(-11 -11)"/></g>
+  <g transform="translate(512 256)"><use href="#coin"/></g><g transform="translate(640 256)"><use href="#health"/></g><g transform="translate(768 256)"><use href="#rapid"/></g><g transform="translate(896 256)"><use href="#coin" transform="scale(.7) translate(27 27)"/></g>
+</svg>
